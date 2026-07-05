@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabriel B. Silveira — Desenvolvedor Backend Java</title>
+<meta name="description" content="Desenvolvedor Backend Java em transição de sistemas embarcados para o ecossistema Java. Spring Boot, PostgreSQL, MongoDB, Docker.">
+
+<!-- Open Graph / LinkedIn preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gabriel B. Silveira — Desenvolvedor Backend Java">
+<meta property="og:description" content="Spring Boot · JPA/Hibernate · PostgreSQL · MongoDB · Docker — portfólio e projetos práticos.">
+<meta property="og:image" content="https://gabriel-silveira1.github.io/preview.png">
+<meta property="og:url" content="https://gabriel-silveira1.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gabriel B. Silveira — Desenvolvedor Backend Java">
+<meta name="twitter:description" content="Spring Boot · JPA/Hibernate · PostgreSQL · MongoDB · Docker — portfólio e projetos práticos.">
+<meta name="twitter:image" content="https://gabriel-silveira1.github.io/preview.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #10161d;
+    --panel: #171f29;
+    --panel-border: #26313d;
+    --accent: #e8a33d;
+    --accent-soft: #f4c67a;
+    --string: #8fd19e;
+    --num: #79b8ff;
+    --text: #e9edf2;
+    --muted: #8b96a5;
+    --radius: 10px;
+    --maxw: 880px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(232,163,61,0.07), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(121,184,255,0.05), transparent 35%);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .mono{ font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  header.top{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(16,22,29,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--panel-border);
+  }
+  header.top .wrap{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .brand{
+    font-family:'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--accent-soft);
+    letter-spacing: 0.02em;
+  }
+  .brand span{ color: var(--muted); }
+  nav a{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration:none;
+    margin-left: 20px;
+    transition: color .15s ease;
+  }
+  nav a:hover{ color: var(--accent-soft); }
+
+  main{ padding-top: 56px; }
+
+  section{ padding: 64px 0; }
+  section + section{ border-top: 1px solid var(--panel-border); }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin: 0 0 14px 0;
+  }
+  .eyebrow::before{ content: "// "; color: var(--muted); }
+
+  h1,h2,h3{
+    font-family: 'Sora', sans-serif;
+    margin: 0;
+    color: #fff;
+  }
+
+  /* ---------- HERO / signature terminal ---------- */
+  .hero-intro{
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 60ch;
+    margin: 18px 0 32px 0;
+  }
+  .hero-intro strong{ color: var(--text); font-weight: 600; }
+
+  .terminal{
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .terminal .bar{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #131a22;
+    border-bottom: 1px solid var(--panel-border);
+  }
+  .dot{ width:10px; height:10px; border-radius:50%; opacity:.5; }
+  .dot.r{ background:#ff5f56; }
+  .dot.y{ background:#ffbd2e; }
+  .dot.g{ background:#27c93f; }
+  .bar .path{
+    margin-left: 10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .terminal pre{
+    margin:0;
+    padding: 22px 24px 26px 24px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .tk-req{ color: var(--muted); }
+  .tk-status{ color: var(--string); font-weight:600; }
+  .tk-key{ color: var(--num); }
+  .tk-str{ color: var(--string); }
+  .tk-punc{ color: var(--muted); }
+  .cursor{
+    display:inline-block;
+    width: 8px; height: 1em;
+    background: var(--accent-soft);
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .cursor{ animation: none; opacity: .7; }
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* ---------- PROJECTS ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 700px){
+    .grid{ grid-template-columns: 1fr; }
+  }
+
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    padding: 20px 20px 18px 20px;
+    display:flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .card:hover{
+    border-color: rgba(232,163,61,0.45);
+    transform: translateY(-2px);
+  }
+  .card .route{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent-soft);
+    display:flex;
+    align-items:center;
+    gap: 8px;
+  }
+  .method{
+    font-size: 11px;
+    font-weight:700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(143,209,158,0.12);
+    color: var(--string);
+    letter-spacing: 0.03em;
+  }
+  .card h3{
+    font-size: 16px;
+    color: var(--text);
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+  }
+  .card p{
+    margin:0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .tags{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--num);
+    background: rgba(121,184,255,0.08);
+    border: 1px solid rgba(121,184,255,0.18);
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+  .card .foot{
+    margin-top: auto;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding-top: 10px;
+  }
+  .status-ok{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--string);
+  }
+  .card a.src{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-soft);
+    text-decoration:none;
+    border-bottom: 1px solid transparent;
+  }
+  .card a.src:hover{ border-bottom-color: var(--accent-soft); }
+
+  /* ---------- CHANGELOG / experience ---------- */
+  .log{
+    position: relative;
+    padding-left: 26px;
+  }
+  .log::before{
+    content:"";
+    position:absolute;
+    left: 5px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: var(--panel-border);
+  }
+  .log-item{
+    position: relative;
+    padding-bottom: 30px;
+  }
+  .log-item:last-child{ padding-bottom: 0; }
+  .log-item::before{
+    content:"";
+    position:absolute;
+    left: -26px; top: 4px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+  .log-item .ver{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--accent-soft);
+  }
+  .log-item .when{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: 10px;
+  }
+  .log-item h3{
+    font-size: 15.5px;
+    font-family:'Inter',sans-serif;
+    font-weight: 600;
+    margin: 6px 0 6px 0;
+    color: var(--text);
+  }
+  .log-item p{
+    margin:0;
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+
+  /* ---------- ABOUT strip ---------- */
+  .about-line{
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .about-line strong{ color: var(--text); font-weight:600; }
+
+  /* ---------- FOOTER / contact ---------- */
+  footer{
+    padding: 48px 0 60px 0;
+  }
+  .prompt{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .prompt .sym{ color: var(--accent); }
+  .contact-links{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .contact-links a{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    text-decoration:none;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    padding: 9px 14px;
+    border-radius: 8px;
+    transition: border-color .15s ease, color .15s ease;
+  }
+  .contact-links a:hover{
+    border-color: var(--accent);
+    color: var(--accent-soft);
+  }
+  .copyright{
+    margin-top: 34px;
+    font-size: 12px;
+    color: #556170;
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--accent-soft);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">gabriel<span>.</span>silveira<span>()</span></div>
+    <nav>
+      <a href="#projetos">projetos</a>
+      <a href="#experiencia">experiência</a>
+      <a href="#contato">contato</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" id="topo">
+    <p class="eyebrow">backend developer</p>
+    <div class="terminal">
+      <div class="bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="path">gabriel-silveira — zsh</span>
+      </div>
+      <pre><span class="tk-req">GET /gabriel-silveira HTTP/1.1
+Host: careers.dev.br</span>
+
+<span class="tk-status">HTTP/1.1 200 OK</span>
+<span class="tk-req">Content-Type: application/json</span>
+
+<span class="tk-punc">{</span>
+  <span class="tk-key">"nome"</span><span class="tk-punc">:</span> <span class="tk-str">"Gabriel B. Silveira"</span><span class="tk-punc">,</span>
+  <span class="tk-key">"cargo"</span><span class="tk-punc">:</span> <span class="tk-str">"Desenvolvedor Backend Java"</span><span class="tk-punc">,</span>
+  <span class="tk-key">"localizacao"</span><span class="tk-punc">:</span> <span class="tk-str">"São José do Rio Preto, SP — BR"</span><span class="tk-punc">,</span>
+  <span class="tk-key">"stack"</span><span class="tk-punc">:</span> <span class="tk-punc">[</span><span class="tk-str">"Java"</span><span class="tk-punc">,</span> <span class="tk-str">"Spring Boot"</span><span class="tk-punc">,</span> <span class="tk-str">"PostgreSQL"</span><span class="tk-punc">,</span> <span class="tk-str">"MongoDB"</span><span class="tk-punc">,</span> <span class="tk-str">"Docker"</span><span class="tk-punc">]</span><span class="tk-punc">,</span>
+  <span class="tk-key">"origem"</span><span class="tk-punc">:</span> <span class="tk-str">"2 anos em sistemas embarcados (C++), em transição para Java"</span><span class="tk-punc">,</span>
+  <span class="tk-key">"disponibilidade"</span><span class="tk-punc">:</span> <span class="tk-str">"aberto a novas oportunidades"</span><span class="cursor"></span>
+<span class="tk-punc">}</span></pre>
+    </div>
+    <p class="hero-intro">
+      Depois de <strong>2 anos desenvolvendo sistemas embarcados em C++</strong> na indústria de agrotecnologia,
+      migrei minha base de engenharia para o <strong>ecossistema Java</strong> — construindo APIs REST com
+      Spring Boot, persistência com JPA/Hibernate e bancos relacionais e não relacionais.
+    </p>
+  </section>
+
+  <section class="wrap" id="projetos">
+    <p class="eyebrow">projetos</p>
+    <h2 style="font-size:22px; margin-bottom:22px;">Endpoints do portfólio</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="route"><span class="method">GET</span> /medical-clinic-project</div>
+        <h3>Clínica Médica — API REST</h3>
+        <p>Gestão de pacientes, médicos, especialidades, agendamentos e consultas, com seed automático e containerização.</p>
+        <div class="tags">
+          <span class="tag">Spring Boot</span>
+          <span class="tag">JPA/Hibernate</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Docker</span>
+        </div>
+        <div class="foot">
+          <span class="status-ok">200 OK</span>
+          <a class="src" href="https://github.com/Gabriel-Silveira1/medical-clinic-project" target="_blank" rel="noopener">ver código →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="route"><span class="method">GET</span> /coursejava</div>
+        <h3>E-Commerce — API REST</h3>
+        <p>Domínio de e-commerce (usuários, pedidos, produtos, pagamentos) com arquitetura em 3 camadas.</p>
+        <div class="tags">
+          <span class="tag">Spring Boot</span>
+          <span class="tag">JPA/Hibernate</span>
+          <span class="tag">PostgreSQL</span>
+        </div>
+        <div class="foot">
+          <span class="status-ok">200 OK</span>
+          <a class="src" href="https://github.com/Gabriel-Silveira1/coursejava" target="_blank" rel="noopener">ver código →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="route"><span class="method">GET</span> /workshopmongo</div>
+        <h3>Blog — API REST com MongoDB</h3>
+        <p>Modelagem de blog com documentos embarcados, referências @DBRef e queries customizadas.</p>
+        <div class="tags">
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Spring Data MongoDB</span>
+        </div>
+        <div class="foot">
+          <span class="status-ok">200 OK</span>
+          <a class="src" href="https://github.com/Gabriel-Silveira1/workshopmongo" target="_blank" rel="noopener">ver código →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="route"><span class="method">GET</span> /demo-dao-jdbc</div>
+        <h3>DAO com JDBC puro</h3>
+        <p>Padrão DAO implementado sem frameworks, sobre um domínio de RH (vendedores e departamentos).</p>
+        <div class="tags">
+          <span class="tag">Java</span>
+          <span class="tag">JDBC</span>
+          <span class="tag">MySQL</span>
+        </div>
+        <div class="foot">
+          <span class="status-ok">200 OK</span>
+          <a class="src" href="https://github.com/Gabriel-Silveira1/demo-dao-jdbc" target="_blank" rel="noopener">ver código →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="route"><span class="method">GET</span> /chess-system-java</div>
+        <h3>Chess System</h3>
+        <p>Jogo de xadrez completo com movimentos especiais, xeque-mate e POO avançada.</p>
+        <div class="tags">
+          <span class="tag">Java</span>
+          <span class="tag">POO</span>
+        </div>
+        <div class="foot">
+          <span class="status-ok">200 OK</span>
+          <a class="src" href="https://github.com/Gabriel-Silveira1/chess-system-java" target="_blank" rel="noopener">ver código →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="wrap" id="experiencia">
+    <p class="eyebrow">changelog</p>
+    <h2 style="font-size:22px; margin-bottom:26px;">Histórico de versões</h2>
+
+    <div class="log">
+      <div class="log-item">
+        <span class="ver mono">v2.0.0</span><span class="when">2026 — atual</span>
+        <h3>Transição para o ecossistema Java</h3>
+        <p>Programa Full Stack Java (Javanauta) e desenvolvimento de projetos práticos aplicando Spring Boot, JPA/Hibernate e arquitetura em camadas.</p>
+      </div>
+      <div class="log-item">
+        <span class="ver mono">v1.1.0</span><span class="when">jan/2025 — abr/2026</span>
+        <h3>Desenvolvedor de Software Júnior · AGTech</h3>
+        <p>Sistemas embarcados em C++ para automação agrícola. +60% de eficiência operacional dos clientes. Implementação de Azure DevOps, reduzindo em 20% o tempo de entrega de projetos.</p>
+      </div>
+      <div class="log-item">
+        <span class="ver mono">v1.0.0</span><span class="when">jul/2024 — dez/2024</span>
+        <h3>Desenvolvedor de Software Trainee · AGTech</h3>
+        <p>Fundamentos de sistemas embarcados, Git e ciclo de vida de desenvolvimento via Azure DevOps.</p>
+      </div>
+    </div>
+
+    <p class="about-line" style="margin-top:30px;">
+      <strong>Antes da tecnologia:</strong> formação em Administração de Empresas e vivência como gestor operacional —
+      uma base de visão de negócio que carrego para decisões técnicas do dia a dia.
+    </p>
+  </section>
+
+  <footer class="wrap" id="contato">
+    <p class="eyebrow">contato</p>
+    <p class="prompt"><span class="sym">$</span> contact --status "aberto a novas oportunidades"</p>
+    <div class="contact-links">
+      <a href="mailto:gabriel-silveira1@hotmail.com">✉ gabriel-silveira1@hotmail.com</a>
+      <a href="https://github.com/Gabriel-Silveira1" target="_blank" rel="noopener">⌥ github.com/Gabriel-Silveira1</a>
+      <a href="https://www.linkedin.com/in/gabriel-basilio-silveira-0710271b0/" target="_blank" rel="noopener">in linkedin</a>
+    </div>
+    <p class="copyright">© 2026 Gabriel B. Silveira</p>
+  </footer>
+</main>
+
+</body>
+</html>
